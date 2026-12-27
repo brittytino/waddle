@@ -1,0 +1,79 @@
+name: p70
+description: "Project 70 - Personal operating system and weight loss accountability coach."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management & DI (Riverpod 3.x)
+  flutter_riverpod: ^3.3.2
+  riverpod_annotation: any
+  hooks_riverpod: ^3.3.2
+
+  # Routing
+  go_router: ^17.3.0
+
+  # Local Database (Offline-First Drift SQLite)
+  drift: ^2.33.0
+  drift_flutter: ^0.3.1
+  sqlite3_flutter_libs: any
+  path_provider: ^2.1.6
+  path: ^1.9.0
+
+  # Charts & Visualisations
+  fl_chart: ^1.2.0
+
+  # Animations & UI
+  flutter_animate: ^4.5.2
+  google_fonts: ^6.2.1
+  lucide_icons_flutter: any
+
+  # Local Offline Storage & Preferences
+  shared_preferences: ^2.5.5
+
+  # Offline Notifications & Scheduling
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+
+  # Formatting & Serialization
+  intl: ^0.20.2
+  freezed_annotation: any
+  json_annotation: any
+  pdf: ^3.13.0
+  printing: ^5.15.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+  # Code Generation
+  build_runner: any
+  drift_dev: any
+  riverpod_generator: any
+  riverpod_lint: any
+  freezed: any
+  json_serializable: any
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "logo.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "logo.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - logo.png
