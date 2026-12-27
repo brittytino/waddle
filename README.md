@@ -61,7 +61,7 @@ Switch on a whole set or single items. They show up in your log, score, charts a
 
 ## Install
 
-> The first signed release is not published yet. Until then, try the [test build](https://github.com/brittytino/waddle/releases/tag/test-2.2.0) or [build it yourself](#build-it-yourself).
+> Coming from the test build or the old p70 app? Send yourself a backup, uninstall it, then install this one. Later versions install as normal updates.
 
 1. Download the APK from [Releases](https://github.com/brittytino/waddle/releases/latest) on your phone.
 2. Open it. If Android asks, allow installs from your browser.
