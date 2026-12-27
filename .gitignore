@@ -44,7 +44,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Secrets
+# Signing keys never belong in the repository
 *.jks
 *.keystore
-.env
+android/key.properties

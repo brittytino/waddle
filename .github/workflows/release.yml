@@ -1,0 +1,44 @@
+name: Release APK
+
+# Push a tag such as v2.0.0 to publish a release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+      WADDLE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+      WADDLE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+      WADDLE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signing secrets
+        run: |
+          for name in KEYSTORE_BASE64 WADDLE_KEYSTORE_PASSWORD WADDLE_KEY_ALIAS WADDLE_KEY_PASSWORD; do
+            [ -n "${!name}" ] || { echo "::error::Signing secret for $name is missing. See CONTRIBUTING.md."; exit 1; }
+          done
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "WADDLE_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.50.4, cache: true }
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build
+        # Build numbers up to 99 were used by versions before 2.0.
+        run: |
+          flutter build apk --release --build-name="${GITHUB_REF_NAME#v}" --build-number=$((100 + GITHUB_RUN_NUMBER))
+          mv build/app/outputs/flutter-apk/app-release.apk waddle.apk
+          sha256sum waddle.apk > waddle.apk.sha256
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" waddle.apk waddle.apk.sha256 --title "Waddle $GITHUB_REF_NAME" --generate-notes --verify-tag

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-# PROJECT 70 — AUTOMATED APP ICON GENERATOR FOR LOGO.PNG
+# Makes the Android launcher icons from logo.png
 # Usage: ./scripts/generate_app_icons.sh
 
 LOGO_SRC="logo.png"

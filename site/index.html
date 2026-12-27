@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waddle</title>
+<meta name="description" content="Waddle is a free, open source Android app for losing or gaining weight and getting back on track after a break. Walks, runs, rides, gym, habits. No account.">
+<meta name="claude:search" content="Landing page for Waddle, an open source Android weight, habit and activity tracker. A 3D penguin hops down numbered steps from the visitor's own start weight to their goal as they scroll, while the page turns from red to green. Includes an interactive sample dashboard with plugins and a download section.">
+<meta property="og:title" content="Waddle">
+<meta property="og:description" content="For people who go to the gym for a week and then stop. Free, open source, works offline.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff6f52">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#dashboard">Skip the animation</a>
+<header>
+  <a class="brand" href="#top"><img src="./logo.png" alt="" width="40" height="40">Waddle</a>
+  <nav aria-label="Main">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#download">Install</a>
+    <a href="https://github.com/brittytino/waddle">GitHub</a>
+  </nav>
+  <a class="btn small" data-apk href="https://github.com/brittytino/waddle/releases/latest">Download</a>
+</header>
+
+<main id="top">
+  <div class="journey" id="journey">
+    <div class="stage" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <img class="still" src="./logo.png" alt="">
+      <div class="scale"><b id="kg">82.0</b><span id="kgUnit">kg</span></div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1>Fell off again? Good. Start here.</h1>
+        <p>Waddle is a free Android app for people who train for a week and then vanish for a month. It helps you lose or gain weight, and it notices when you stop.</p>
+        <form class="range" id="range">
+          <label>I weigh <input id="from" type="number" inputmode="decimal" min="30" max="660" step="0.1" value="82"></label>
+          <label>My goal <input id="to" type="number" inputmode="decimal" min="30" max="660" step="0.1" value="70"></label>
+          <label>Unit <select id="unit"><option>kg</option><option>lb</option></select></label>
+          <p id="rangeNote" role="status">Try your own numbers, then scroll.</p>
+        </form>
+        <div class="row">
+          <a class="btn" data-apk href="https://github.com/brittytino/waddle/releases/latest">Download for Android</a>
+          <a class="btn ghost" href="https://github.com/brittytino/waddle">View the source</a>
+        </div>
+      </div>
+    </section>
+    <section><div>
+      <h2>Miss one day. Not two.</h2>
+      <p>Skip a planned day and the penguin says so that evening. Come back on the next one and it pays bonus points. A missed day uses up a shield instead of resetting your streak.</p>
+    </div></section>
+    <section><div>
+      <h2>Gone a month? Take an easy week</h2>
+      <p>Half goals for seven days and nothing to catch up on. If your breaks tend to begin on a Monday, Waddle warns you on Monday morning.</p>
+    </div></section>
+    <section><div>
+      <h2>Walk, run, ride, lift</h2>
+      <p>GPS measures your route with the screen off and no signal. Download your city from OpenStreetMap and the streets are there offline. Workouts from your watch come in too.</p>
+    </div></section>
+    <section><div>
+      <h2>Ten minutes before you open that tab</h2>
+      <p>Porn, reels, scrolling: say what you feel like doing and wait it out together. In the evening Waddle asks how it went, and shows what usually sets it off.</p>
+    </div></section>
+    <section><div>
+      <h2>Made for people who sit at a screen</h2>
+      <p>Reminders to stand up during working hours, a focus timer that ends with a stretch, and twelve plugins from blood pressure to coding problems.</p>
+    </div></section>
+  </div>
+
+  </div>
+
+  <section class="band demo" id="dashboard">
+    <div class="intro">
+      <h2>Try the dashboard</h2>
+      <p>This uses the same scoring as the app, with the weights you entered above. The history is sample data and nothing you do here is saved.</p>
+    </div>
+    <div class="tilt" id="tilt">
+      <div class="panel score">
+        <svg viewBox="0 0 220 200" role="img" aria-labelledby="scoreT"><title id="scoreT">Today's score</title><g id="gauge"></g></svg>
+        <div class="num"><output id="score">0</output><span id="left"></span></div>
+      </div>
+      <div class="panel habits">
+        <h3>Your habits</h3>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="panel plugins">
+        <h3>Add a plugin</h3>
+        <div class="chips" id="plugins"></div>
+      </div>
+      <div class="panel chart">
+        <h3>Weight, last 21 days</h3>
+        <svg id="chart" role="img" aria-label="Weight over the last 21 days with a trend line"></svg>
+        <p id="arrive"></p>
+      </div>
+      <div class="panel dials">
+        <label for="kgIn"><span>Weight today</span><output id="kgOut"></output></label>
+        <input id="kgIn" type="range" step="0.1">
+        <label for="waterIn"><span>Water</span><output id="waterOut"></output></label>
+        <input id="waterIn" type="range" min="0" max="4" step="0.25" value="2.5">
+        <label for="sleepIn"><span>Sleep</span><output id="sleepOut"></output></label>
+        <input id="sleepIn" type="range" min="3" max="10" step="0.5" value="6.5">
+        <button id="rest" type="button" aria-pressed="false">Rest day</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band private">
+    <h2>Your body, your numbers, your phone</h2>
+    <dl>
+      <div><dt>No account</dt><dd>Open it and start. There is nothing to sign up for.</dd></div>
+      <div><dt>No server</dt><dd>Everything sits in a SQLite file on your phone. It goes online for map tiles, and to ask Claude if you add your own key.</dd></div>
+      <div><dt>Nothing made up</dt><dd>Every message comes from your own log, by rules you can read in the code.</dd></div>
+      <div><dt>Yours to move</dt><dd>Send a backup to WhatsApp or Google Drive and restore it on a new phone.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band get" id="download">
+    <div>
+      <h2>Put it on your phone</h2>
+      <p>Every version is built from the public code and published on GitHub Releases.</p>
+      <a class="btn" data-apk href="https://github.com/brittytino/waddle/releases/latest">Download the APK</a>
+      <p class="meta" id="release">Android. See <a href="https://github.com/brittytino/waddle/releases">all releases</a>.</p>
+    </div>
+    <ol>
+      <li><b>Download</b> the APK on your Android phone.</li>
+      <li><b>Open it.</b> If Android asks, allow installs from your browser.</li>
+      <li><b>Set your start and goal weight.</b> Any numbers, in kilograms or pounds.</li>
+    </ol>
+  </section>
+
+  <section class="band open">
+    <h2>Built in the open</h2>
+    <p>Waddle is written in Flutter under the MIT licence. Report a bug, add a plugin or send a pull request.</p>
+    <div class="row">
+      <a class="btn light" href="https://github.com/brittytino/waddle/blob/main/CONTRIBUTING.md">How to contribute</a>
+      <a class="btn ghost" href="https://github.com/brittytino/waddle/issues">Open issues</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Waddle, MIT licence</span>
+  <span>Not medical advice. If you worry about your weight or eating, talk to a doctor.</span>
+  <a href="https://github.com/brittytino/waddle/blob/main/SECURITY.md">Security</a>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

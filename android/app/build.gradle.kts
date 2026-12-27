@@ -17,31 +17,31 @@ android {
 
     defaultConfig {
         applicationId = "com.brittytino.p70"
-        minSdk = flutter.minSdkVersion
+        minSdk = 26 // Health Connect
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
     }
 
-    // Release builds are signed only when P70_KEYSTORE, P70_STORE_PASSWORD,
-    // P70_KEY_ALIAS and P70_KEY_PASSWORD are set. Otherwise the debug key is used.
-    val keystorePath: String? = System.getenv("P70_KEYSTORE")
+    // Release signing comes from the environment, never from the repository.
+    // Without it, release builds are signed with your local debug key.
+    val releaseKeystore = System.getenv("WADDLE_KEYSTORE")
 
     signingConfigs {
-        if (keystorePath != null) {
+        if (!releaseKeystore.isNullOrEmpty()) {
             create("release") {
-                storeFile = file(keystorePath)
-                storePassword = System.getenv("P70_STORE_PASSWORD")
-                keyAlias = System.getenv("P70_KEY_ALIAS")
-                keyPassword = System.getenv("P70_KEY_PASSWORD")
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("WADDLE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("WADDLE_KEY_ALIAS")
+                keyPassword = System.getenv("WADDLE_KEY_PASSWORD")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore.isNullOrEmpty()) "debug" else "release")
             isMinifyEnabled = false
             isShrinkResources = false
         }
@@ -60,4 +60,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    implementation("androidx.health.connect:connect-client:1.1.0")
+    implementation("androidx.fragment:fragment-ktx:1.8.9")
 }

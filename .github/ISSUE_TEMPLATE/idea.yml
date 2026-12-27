@@ -1,0 +1,9 @@
+name: Idea or new plugin
+description: Suggest a feature or a ready-made tracker
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What would you like to do that you cannot do now? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How could it work?, description: "For a plugin: its habits, trackers, units and goals." }

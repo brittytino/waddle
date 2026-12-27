@@ -1,0 +1,13 @@
+name: Something is broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, and what did you expect?, description: Please leave out personal health data. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to make it happen again }
+    validations: { required: true }
+  - type: input
+    attributes: { label: App version and phone, placeholder: Waddle 2.0.0 on a Pixel 8 with Android 16 }
+    validations: { required: true }
